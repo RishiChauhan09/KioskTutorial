@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f514c781f4e83414992313e5be87f76a, type: 3}
+  m_Name: Raise Hands
+  m_EditorClassIdentifier: Assembly-CSharp::ClipData
+  AnimationId: Raise Hand
+  AnimationMessage: Raise your hands up
+  Duration: 3
+  AudioClip: {fileID: 8300000, guid: b8b03d65b96c72e4588178392774f431, type: 3}
