@@ -4,81 +4,85 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TutorialManager : MonoBehaviour {
+namespace ArcadeLX.Manager {
 
-    [SerializeField] private bool skipTutorial;
+    public class TutorialManager : MonoBehaviour {
 
-    [SerializeField] ClipData[] clipDatas;
-    [SerializeField] Image[] stepImages;
-    [SerializeField] Sprite completeSprite;
-    [SerializeField] Animator animator;
-    [SerializeField] TMP_Text hintText;
-    [SerializeField] private AudioSource audioSource;
+        [SerializeField] private bool skipTutorial;
 
-    [Header("Debugging (Read Only)")]
-    [SerializeField] private int currentClipNo;
-    [SerializeField] private bool hasCalibrated = false;
+        [SerializeField] ClipData[] clipDatas;
+        [SerializeField] Image[] stepImages;
+        [SerializeField] Sprite completeSprite;
+        [SerializeField] Animator animator;
+        [SerializeField] TMP_Text hintText;
+        [SerializeField] private AudioSource audioSource;
 
-    public static event Action OnTutorialCompleted;
+        [Header("Debugging (Read Only)")]
+        [SerializeField] private int currentClipNo;
+        [SerializeField] private bool hasCalibrated = false;
 
-    private void OnValidate() {
-        SetClipImages();
-    }
+        public static event Action OnTutorialCompleted;
 
-    [ContextMenu("Start Tutorial")]
-    public void StartTutorial() {
-        gameObject.SetActive(true);
-
-        StartCoroutine(StartSequence());
-    }
-
-    IEnumerator StartSequence() {
-        if (skipTutorial) {
-            TutorialComplete();
-            yield break;
+        private void OnValidate() {
+            SetClipImages();
         }
 
-        if (clipDatas.Length <= currentClipNo) {
-            TutorialComplete();
-            yield break;
+        [ContextMenu("Start Tutorial")]
+        public void StartTutorial() {
+            gameObject.SetActive(true);
+
+            StartCoroutine(StartSequence());
         }
 
-        stepImages[currentClipNo].sprite = completeSprite;
-        hintText.text = clipDatas[currentClipNo].AnimationMessage;
+        IEnumerator StartSequence() {
+            if (skipTutorial) {
+                TutorialComplete();
+                yield break;
+            }
 
-        ClipData clipData = clipDatas[currentClipNo];
-        PlayClip(clipData);
+            if (clipDatas.Length <= currentClipNo) {
+                TutorialComplete();
+                yield break;
+            }
 
-        audioSource.PlayOneShot(clipDatas[currentClipNo].AudioClip);
+            stepImages[currentClipNo].sprite = completeSprite;
+            hintText.text = clipDatas[currentClipNo].AnimationMessage;
 
-        yield return new WaitForSeconds(clipDatas[currentClipNo].Duration);
+            ClipData clipData = clipDatas[currentClipNo];
+            PlayClip(clipData);
 
-        yield return new WaitUntil(() => hasCalibrated);
+            audioSource.PlayOneShot(clipDatas[currentClipNo].AudioClip);
 
-        currentClipNo++;
-        StartCoroutine(StartSequence());
-    }
+            yield return new WaitForSeconds(clipDatas[currentClipNo].Duration);
 
-    void PlayClip(ClipData clipData) {
-        animator.Play(clipData.AnimationId);
-    }
+            yield return new WaitUntil(() => hasCalibrated);
 
-    void TutorialComplete() {
-        gameObject.SetActive(false);
-        OnTutorialCompleted?.Invoke();
-    }
+            currentClipNo++;
+            StartCoroutine(StartSequence());
+        }
 
-    /// <summary>
-    /// Use this in udp method for raising event
-    /// </summary>
-    /// <param name="isCalibrated"></param>
-    public void SetCalibrated(bool isCalibrated) {
-        hasCalibrated = isCalibrated;
-    }
+        void PlayClip(ClipData clipData) {
+            animator.Play(clipData.AnimationId);
+        }
 
-    private void SetClipImages() {
-        for (int i = 0; i < stepImages.Length; i++) {
-            stepImages[i].gameObject.SetActive(i < clipDatas.Length);
+        void TutorialComplete() {
+            gameObject.SetActive(false);
+            OnTutorialCompleted?.Invoke();
+        }
+
+        /// <summary>
+        /// Use this in udp method for raising event
+        /// </summary>
+        /// <param name="isCalibrated"></param>
+        public void SetCalibrated(bool isCalibrated) {
+            hasCalibrated = isCalibrated;
+        }
+
+        private void SetClipImages() {
+            for (int i = 0; i < stepImages.Length; i++) {
+                stepImages[i].gameObject.SetActive(i < clipDatas.Length);
+            }
         }
     }
+
 }

@@ -3,51 +3,54 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CallibrationStatus : MonoBehaviour {
-    [Header("Settings")]
-    [SerializeField] float fillDuration = 3;
+namespace ArcadeLX.Manager {
 
-    [Header("References")]
-    [SerializeField] Image fillImage;
-    [SerializeField] TMP_Text countdownText;
+    public class CallibrationStatus : MonoBehaviour {
+        [Header("Settings")]
+        [SerializeField] float fillDuration = 3;
 
-    //Private
-    CommunicatorParent communicator; // What is Your UDP Name ?
-    bool isCallibrating;
-    bool isCallibrated;
+        [Header("References")]
+        [SerializeField] Image fillImage;
+        [SerializeField] TMP_Text countdownText;
 
-    void Start() {
-        communicator = FindAnyObjectByType<CommunicatorParent>(); // What is Your UDP Name ?
-        fillImage.fillAmount = 0;
-        countdownText.gameObject.SetActive(false);
-    }
+        //Private
+        CommunicatorParent communicator; // What is Your UDP Name ?
+        bool isCallibrating;
+        bool isCallibrated;
+
+        void Start() {
+            communicator = FindAnyObjectByType<CommunicatorParent>(); // What is Your UDP Name ?
+            fillImage.fillAmount = 0;
+            countdownText.gameObject.SetActive(false);
+        }
 
 
-    void Update() {
-        if (isCallibrated) return; //If Callibrated Dont do anything
+        void Update() {
+            if (isCallibrated) return; //If Callibrated Dont do anything
 
-        if (communicator.sharedIsHandRaised) // Make Sure [public bool sharedIsHandRaised = false;] is "public" in your UDP Script
-            UpdateStatus();
-        else
-            ResetStatus();
-    }
+            if (communicator.sharedIsHandRaised) // Make Sure [public bool sharedIsHandRaised = false;] is "public" in your UDP Script
+                UpdateStatus();
+            else
+                ResetStatus();
+        }
 
-    void UpdateStatus() {
-        if (isCallibrating) return;
+        void UpdateStatus() {
+            if (isCallibrating) return;
 
-        isCallibrating = true;
-        fillImage.DOFillAmount(1, fillDuration).OnComplete(() => isCallibrated = true).OnUpdate(() => {
-            countdownText.text = Mathf.RoundToInt(fillImage.fillAmount * 100) + "%";
-        });
-        countdownText.gameObject.SetActive(true);
-    }
+            isCallibrating = true;
+            fillImage.DOFillAmount(1, fillDuration).OnComplete(() => isCallibrated = true).OnUpdate(() => {
+                countdownText.text = Mathf.RoundToInt(fillImage.fillAmount * 100) + "%";
+            });
+            countdownText.gameObject.SetActive(true);
+        }
 
-    void ResetStatus() {
-        if (!isCallibrating) return;
+        void ResetStatus() {
+            if (!isCallibrating) return;
 
-        countdownText.gameObject.SetActive(false);
-        isCallibrating = false;
-        fillImage.DOKill();
-        fillImage.fillAmount = 0;
+            countdownText.gameObject.SetActive(false);
+            isCallibrating = false;
+            fillImage.DOKill();
+            fillImage.fillAmount = 0;
+        }
     }
 }
