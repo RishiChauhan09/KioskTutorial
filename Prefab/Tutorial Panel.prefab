@@ -1295,6 +1295,7 @@ MonoBehaviour:
   animator: {fileID: 1794156462513078032}
   hintText: {fileID: 5825097428647386568}
   audioSource: {fileID: 3328553340510702151}
+  calibrationStatus: {fileID: 5440915192282627269}
   currentClipNo: 0
   hasCalibrated: 0
 --- !u!82 &3328553340510702151
@@ -2867,3 +2868,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4386504722165695828, guid: f39ca8d6c2f598f48aafb3c7aa0ff0b1, type: 3}
   m_PrefabInstance: {fileID: 3899669566695251419}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5440915192282627269 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9051227295360852254, guid: f39ca8d6c2f598f48aafb3c7aa0ff0b1, type: 3}
+  m_PrefabInstance: {fileID: 3899669566695251419}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c3f4f83b77bb8645bcb6a18606a4498, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CallibrationStatus

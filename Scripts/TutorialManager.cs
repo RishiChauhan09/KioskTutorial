@@ -17,6 +17,9 @@ namespace ArcadeLX.Manager {
         [SerializeField] TMP_Text hintText;
         [SerializeField] private AudioSource audioSource;
 
+        [Header("References")]
+        [SerializeField] private CallibrationStatus calibrationStatus;
+
         [Header("Debugging (Read Only)")]
         [SerializeField] private int currentClipNo;
         [SerializeField] private bool hasCalibrated = false;
@@ -75,6 +78,9 @@ namespace ArcadeLX.Manager {
         /// </summary>
         /// <param name="isCalibrated"></param>
         public void SetCalibrated(bool isCalibrated) {
+            if (isCalibrated) 
+                calibrationStatus.gameObject.SetActive(false);
+            
             hasCalibrated = isCalibrated;
         }
 
