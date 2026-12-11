@@ -40,7 +40,7 @@ namespace ArcadeLX.Manager {
             isCallibrating = true;
             fillImage.DOFillAmount(1, fillDuration).OnComplete(() => isCallibrated = true).OnUpdate(() => {
                 countdownText.text = Mathf.RoundToInt(fillImage.fillAmount * 100) + "%";
-            });
+            }).SetUpdate(true);
             countdownText.gameObject.SetActive(true);
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace ArcadeLX.Manager {
@@ -29,6 +30,16 @@ namespace ArcadeLX.Manager {
         private void OnValidate() {
             SetClipImages();
         }
+
+#if UNITY_EDITOR
+        void Update()
+        {
+            if (Keyboard.current.tabKey.wasPressedThisFrame)
+            {
+                hasCalibrated = true;
+            }   
+        }
+#endif
 
         [ContextMenu("Start Tutorial")]
         public void StartTutorial() {

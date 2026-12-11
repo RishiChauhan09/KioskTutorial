@@ -28,10 +28,10 @@ namespace ArcadeLX.Manager
             errorCodeDescriptionText.text = errorCodeData.ErrorCodeMessage;
             errorPopupRect.localScale = Vector2.one * 0.5f;
 
-            errorPopupRect.DOScale(1, 1).SetEase(Ease.InCubic).OnComplete(() =>
+            errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 calibrationManager.StartCalibration(exitWaitTime);
-            });
+            }).SetUpdate(true);
 
         }
 
@@ -39,7 +39,7 @@ namespace ArcadeLX.Manager
 
         #region Public Methods
 
-         // Only Execute if 404
+        // Only Execute if 404
         public void OnErrorCodeFound(int errorCode)
         {
             if (errorCode != 404) return;

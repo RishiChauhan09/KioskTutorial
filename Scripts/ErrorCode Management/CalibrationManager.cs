@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ArcadeLX.Manager
 {
@@ -34,6 +35,7 @@ namespace ArcadeLX.Manager
         {
             exitWaitTime = waitTime;
             gameObject.SetActive(true);
+            Time.timeScale = 0;
             StopAllCoroutines();
             StartCoroutine(StartSequence());
             StartCoroutine(StartExitCountdown());
@@ -50,7 +52,7 @@ namespace ArcadeLX.Manager
         {
             hintText.text = clipData.AnimationMessage;
 
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSecondsRealtime(1);
 
             if (skipCalibration)
             {
@@ -59,7 +61,7 @@ namespace ArcadeLX.Manager
             }
 
             PlayAnimation();
-            yield return new WaitUntil(() => hasCalibrated);
+            yield return new WaitUntil(() => hasCalibrated || Keyboard.current.spaceKey.wasReleasedThisFrame);
             TutorialComplete();
 
         }
@@ -70,11 +72,11 @@ namespace ArcadeLX.Manager
             int count = exitWaitTime;
             countdownText.text = count.ToString();
 
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSecondsRealtime(1);
 
             while (count > 0)
             {
-                yield return new WaitForSeconds(1);
+                yield return new WaitForSecondsRealtime(1);
 
                 count--;
                 countdownText.text = count.ToString();
@@ -95,6 +97,7 @@ namespace ArcadeLX.Manager
         {
             StopAllCoroutines();
             gameObject.SetActive(false);
+            Time.timeScale = 1;
             OnCalibrationComplete?.Invoke();
         }
 

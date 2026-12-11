@@ -185,6 +185,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4521882184319070832}
     m_Modifications:
+    - target: {fileID: 587076111787760571, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_UpdateMode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5459628918554132742, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_UpdateMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6577058851151309731, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: gameExitManager
       value: 
