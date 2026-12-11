@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558d9692c300d9b4f98c44f234d1cb28, type: 3}
+  m_Name: ErrorCodeData 4
+  m_EditorClassIdentifier: ArcadeLX.KioskTutorials::ArcadeLX.Manager.ErrorCodeData
+  ErrorCode: 404
+  ErrorCodeTitle: Not in Frame
+  ErrorCodeMessage: 'Get in frame & raise your hand '
